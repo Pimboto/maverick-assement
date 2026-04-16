@@ -1,0 +1,15 @@
+/* Tailwind CSS v4 — must be imported FIRST. */
+@import "tailwindcss";
+
+/* HeroUI v3 styles — must be imported AFTER Tailwind. */
+@import "@heroui/styles";
+
+/*
+ * You can extend the theme by overriding CSS variables here.
+ * See: https://v3.heroui.com/docs/react/getting-started/theming
+ *
+ * Example:
+ * :root {
+ *   --accent: oklch(0.7 0.2 260);
+ * }
+ */
