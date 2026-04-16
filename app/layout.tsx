@@ -32,9 +32,24 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="min-h-screen bg-background text-foreground antialiased">
+      <body className="min-h-screen bg-background text-foreground antialiased flex flex-col">
         {/* All client-side context providers (Apollo, theme, etc.) live in <Providers />. */}
-        <Providers>{children}</Providers>
+        <Providers>
+          <nav className="border-b p-4 shadow-sm bg-background/50 backdrop-blur-md sticky top-0 z-50">
+            <div className="container mx-auto flex justify-between items-center px-4">
+              <a href="/" className="font-bold text-xl hover:opacity-80 transition-opacity">
+                  App
+              </a>
+              <div className="flex gap-4">
+                <a href="/" className="font-medium hover:text-primary transition-colors">Home</a>
+                <a href="/favorites" className="font-medium text-pink-500 hover:text-pink-600 transition-colors"> Favorites</a>
+              </div>
+            </div>
+          </nav>
+          <div className="flex-1">
+            {children}
+          </div>
+        </Providers>
       </body>
     </html>
   );

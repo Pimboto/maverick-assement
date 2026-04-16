@@ -21,8 +21,53 @@ import { gql } from "@apollo/client";
  * Hint: the root field is `characters(page: $page)` and it returns `{ info, results }`.
  */
 export const GET_CHARACTERS = gql`
-  # TODO: replace this placeholder with your query.
-  query GetCharactersPlaceholder {
-    __typename
+  query GetCharacters($page: Int) {
+    characters(page: $page) {
+      info {
+        count
+        pages
+        next
+        prev
+      }
+      results {
+        id
+        name
+        status
+        species
+        gender
+        image
+        origin {
+          name
+        }
+        location {
+          name
+        }
+        episode {
+          id
+        }
+      }
+    }
+  }
+`;
+
+export const GET_CHARACTERS_BY_IDS = gql`
+  query GetCharactersByIds($ids: [ID!]!) {
+    charactersByIds(ids: $ids) {
+      id
+      name
+      status
+      species
+      gender
+      image
+      origin {
+        name
+      }
+      location {
+        name
+      }
+      episode {
+        id
+      }
+    }
   }
 `;

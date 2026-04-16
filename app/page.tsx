@@ -1,5 +1,11 @@
 "use client";
-
+import { useQuery } from "@apollo/client";
+import { GET_CHARACTERS } from "@/lib/graphql/queries";
+import { CharactersResponse, CharacterStatus,Character } from "@/types/character";
+import { Card, Skeleton,Input,  Alert } from "@heroui/react";
+import { useState } from "react";
+import { useFavorites } from "@/hooks/useFavorite";
+import { CharacterCard } from "@/components/CharacterCard";
 /**
  * Home page — the main character explorer.
  *
@@ -31,17 +37,63 @@
  *     FavoriteButton, CharacterModal). Keep this page thin.
  */
 export default function HomePage() {
+  const { data, loading, error } = useQuery<CharactersResponse>(GET_CHARACTERS);
+  const [search, setSearch] = useState("");
+  const { toggleFavorite, isFavorite } = useFavorites();
+  const [selectedCharacter, setSelectedCharacter] = useState<Character | null>(null);
+  const [isOpen, setIsOpen] = useState(false);
+
+if (loading) {
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {[...Array(6)].map((_, i) => (
+        <Card key={i} className="p-4 relative">
+          <Skeleton className="w-full h-40 mb-4 rounded" />
+          <Skeleton className="w-3/4 h-4 mb-2 rounded" />
+          <Skeleton className="w-1/2 h-4 rounded" />
+        </Card>
+      ))}
+    </div>
+  );
+}
+  if (error) {
+    return <Alert>Error loading information...</Alert>;
+  }
+
+  const characters = data?.characters.results ?? [];
+  const filteredCharacters = characters.filter((character) =>
+  character.name.toLowerCase().includes(search.toLowerCase())
+);
+
+const getStatusColor = (status: CharacterStatus) => {
+  if (status === "Alive") return "success";
+  if (status === "Dead") return "danger";
+  return "default";
+};
   return (
     <main className="container mx-auto px-4 py-8">
-      <h1 className="text-3xl font-bold mb-6">Rick and Morty Explorer</h1>
+      <h1 className="text-3xl  font-bold mb-6">Rick and Morty Explorer</h1>
+      <Input type="text" placeholder="Search character..." className="border p-2 mb-6 w-full rounded" value={search} onChange={(e) => setSearch(e.target.value)}/>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
 
-      {/* TODO: replace this placeholder with the real UI. */}
-      <p className="text-foreground/70">
-        Start here — implement the character list, search, and favorites.
-      </p>
+        {filteredCharacters.map((character) => (
+          <CharacterCard 
+            key={character.id} 
+            character={character} 
+            isFavorite={isFavorite(character.id)}
+            onToggleFavorite={toggleFavorite}
+          />
+        ))}
+      </div>
+      
+
       <p className="text-sm text-foreground/50 mt-4">
-        Tip: visit <a className="underline" href="/showcase">/showcase</a> to see the
-        HeroUI components already wired to the Tailwind theme and the dark-mode toggle.
+        Tip: visit{" "}
+        <a className="underline" href="/showcase">
+          /showcase
+        </a>{" "}
+        to see the HeroUI components already wired to the Tailwind theme and the
+        dark-mode toggle.
       </p>
     </main>
   );

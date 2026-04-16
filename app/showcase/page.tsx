@@ -13,7 +13,7 @@ import {
   Separator,
   Skeleton,
   Spinner,
-  Tabs,
+  Tabs
 } from "@heroui/react";
 import { ThemeToggle } from "@/components/theme-toggle";
 
