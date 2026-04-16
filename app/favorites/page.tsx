@@ -1,6 +1,6 @@
 "use client";
 import { CharacterStatus } from "@/types/character";
-import { Card, Chip, Button } from "@heroui/react";
+import {  Button } from "@heroui/react";
 import { Heart } from "lucide-react";
 import { useFavorites } from "@/hooks/useFavorite";
 import Link from "next/link";

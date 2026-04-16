@@ -24,7 +24,6 @@ export function CharacterCard({ character, isFavorite, onToggleFavorite }: Chara
         alt={character.name}
         className="rounded mb-2"
       />
-      {/* Option fallback to avoid TypeScript errors if Card.Title isn't strongly exported by HeroUI type definitions */}
       <h3 className="font-bold text-lg mb-1">{character.name}</h3>
       <div className="mb-2">
         <Chip color={getStatusColor(character.status)}>{character.status}</Chip>

@@ -49,6 +49,3 @@ export interface CharactersResponse {
   };
 }
 
-export interface CharactersByIdsResponse {
-  charactersByIds: Character[];
-}

@@ -50,24 +50,3 @@ export const GET_CHARACTERS = gql`
   }
 `;
 
-export const GET_CHARACTERS_BY_IDS = gql`
-  query GetCharactersByIds($ids: [ID!]!) {
-    charactersByIds(ids: $ids) {
-      id
-      name
-      status
-      species
-      gender
-      image
-      origin {
-        name
-      }
-      location {
-        name
-      }
-      episode {
-        id
-      }
-    }
-  }
-`;
